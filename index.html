@@ -4,7 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Image Scroll Gallery</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: #111;
+    }
+
+    .gallery {
+      width: 100%;
+      position: relative;
+    }
+
+    .scroll-section {
+      width: 100%;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .scroll-section:nth-child(2) {
+      z-index: 2;
+    }
+
+    .split-item {
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .split-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+
+    @media (max-width: 768px) {
+      .scroll-section {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
   <main class="gallery">
@@ -27,6 +77,40 @@
     </section>
   </main>
 
-  <script src="index.js"></script>
+  <script>
+    const sections = document.querySelectorAll('.scroll-section');
+
+    function updateZoom() {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+
+      sections.forEach((section, index) => {
+        const images = section.querySelectorAll('img');
+        const sectionStart = index * vh;
+        const sectionEnd = (index + 1) * vh;
+
+        let progress = 0;
+
+        if (scrollY > sectionStart && scrollY < sectionEnd) {
+          progress = (scrollY - sectionStart) / vh;
+        } else if (scrollY >= sectionEnd) {
+          progress = 1;
+        }
+
+        // Zoom in up to 10% when scrolling down, zoom out when scrolling up
+        const scale = 1 + progress * 0.1;
+
+        images.forEach((img) => {
+          img.style.transform = `scale(${scale})`;
+        });
+      });
+    }
+
+    window.addEventListener('scroll', updateZoom);
+    window.addEventListener('resize', updateZoom);
+
+    // Initial call
+    updateZoom();
+  </script>
 </body>
 </html>
