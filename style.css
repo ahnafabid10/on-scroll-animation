@@ -6,40 +6,53 @@
 
 html, body {
   width: 100%;
-  min-height: 100vh;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #111;
 }
 
-.split-section {
-  display: flex;
+.gallery {
+  width: 100%;
+  position: relative;
+}
+
+.scroll-section {
   width: 100%;
   height: 100vh;
+  position: sticky;
+  top: 0;
   overflow: hidden;
+  z-index: 1;
 }
 
-.split-item {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
+.scroll-section:nth-child(2) {
+  z-index: 2;
 }
 
-.split-item img {
+.scroll-section:nth-child(3) {
+  z-index: 3;
+}
+
+.scroll-section:nth-child(4) {
+  z-index: 4;
+}
+
+.scroll-section img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s ease;
 }
 
+/* Smooth fade effect while scrolling over */
+.scroll-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
 
 @media (max-width: 768px) {
-  .split-section {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .split-item {
-    height: 60vh;
+  .scroll-section {
+    height: 100vh;
   }
 }
