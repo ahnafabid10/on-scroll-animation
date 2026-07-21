@@ -39,6 +39,7 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  will-change: transform;
 }
 
 @media (max-width: 768px) {
